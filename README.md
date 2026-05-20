@@ -1,449 +1,259 @@
-# 🎵 JetStream Music Player - Version 1.0
+# 🎵 JetStream Music Player
 
-**Modern Web-Based Music Streaming Application**
+<div align="center">
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react)](https://reactjs.org/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+**A premium hybrid music streaming platform featuring a stunning glassmorphic Web UI, cross-platform Expo mobile app, and a robust Node.js audio extraction server.**
 
----
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](#)
+[![React](https://img.shields.io/badge/React-18.2-20232A?logo=react&logoColor=61DAFB)](#)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?logo=typescript&logoColor=white)](#)
+[![Expo](https://img.shields.io/badge/Expo-Cross--Platform-000000?logo=expo&logoColor=white)](#)
+[![Express](https://img.shields.io/badge/Express-Node.js-000000?logo=express&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-MIT-44CC11.svg)](#)
+[![Repo Status](https://img.shields.io/badge/Repo%20Status-Active-brightgreen)](#)
 
-## 📑 Table of Contents
-
-- [Overview](#-overview)
-- [Features](#-features)
-- [Quick Start](#-quick-start)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [What's Implemented](#-whats-implemented)
-- [Version Roadmap](#-version-roadmap)
-- [Testing](#-testing)
-- [Contributing](#-contributing)
-- [Known Limitations](#-known-limitations)
-- [Team](#-team)
-- [License](#-license)
+*An elegant audio experience engineered with modern web and mobile architectures.*
 
 ---
 
-## 🌟 Overview
+[🌟 Features](#-key-features) • [🏗️ Architecture](#-system-architecture) • [🎨 Showcases](#-visual-showcase) • [🛠️ Tech Stack](#%EF%B8%8F-tech-stack) • [⚙️ Setup](#%EF%B8%8F-installation--setup) • [📂 Structure](#-project-structure) • [👤 Author](#-author)
 
-**JetStream** is a Progressive Web Application (PWA) that delivers a seamless music streaming experience with a stunning glassmorphism UI, advanced audio controls, and intelligent caching features.
-
-**Version 1.0** focuses on establishing a robust web foundation with plans for mobile apps and backend integration in Version 2.0.
-
-### Why JetStream?
-
-- 🎨 **Beautiful UI** - Modern glassmorphism design with smooth animations
-- ⚡ **Fast & Responsive** - Optimized for all devices
-- 🎵 **Rich Features** - Playlists, visualizer, lyrics, and more
-- 🚀 **Easy Setup** - One-click installation for testers
-- 📱 **PWA Ready** - Install on desktop or mobile
-- 🆓 **Free & Open Source** - MIT Licensed
+</div>
 
 ---
 
-## ✨ Features
+## 🌟 About the Project
 
-### 🎵 Music & Audio
+**JetStream** is a modular, high-performance music player designed to deliver a premium listening experience across devices. It uses a **Hybrid Streaming Architecture**: it leverages the rich catalog, search indexes, and album metadata of the **Deezer API** for discovery, and routes audio streams through a **custom Node.js/Express backend server** that extracts raw, high-fidelity audio streams directly from YouTube servers.
 
-- **Search Engine** - Search millions of songs via Deezer API
-- **Audio Playback** - High-quality streaming (30-second previews)
-- **Visualizer** - Real-time audio frequency visualization
-- **Lyrics Display** - Demo lyrics panel (real lyrics coming in V2)
-- **Queue Management** - Add songs to queue and reorder
-
-### 🎛️ Playback Controls
-
-- **Full Controls** - Play, pause, skip forward/backward
-- **Volume Control** - Smooth volume slider with mute
-- **Progress Bar** - Seekable timeline with timestamps
-- **Repeat Modes** - None, repeat one, repeat all
-- **Shuffle** - Randomize playback order
-
-### 📝 Playlists
-
-- **Create Playlists** - Unlimited custom playlists
-- **Manage Songs** - Add, remove, reorder tracks
-- **Edit Playlists** - Rename and customize
-- **Persistent Storage** - Saved in browser localStorage
-
-### 🎨 User Interface
-
-- **Glassmorphism Design** - Translucent glass-effect components
-- **Dark Theme** - Beautiful gradients optimized for viewing
-- **Responsive Layout** - Works on mobile, tablet, and desktop
-- **Smooth Animations** - Fluid transitions and hover effects
-- **Interactive Cards** - Dynamic song and album displays
-
-### ⚡ Performance
-
-- **API Caching** - 24-hour cache for faster searches
-- **Offline Indicator** - Shows connection status
-- **PWA Support** - Installable on any device
-- **Optimized Assets** - Fast loading times
-- **Lazy Loading** - Components load on demand
+The client-facing applications are meticulously designed with a futuristic **Glassmorphism UI** for the Web, paired with an ultra-minimalist, performance-oriented **Expo React Native mobile application** designed strictly around a customized deep-space theme system.
 
 ---
 
-## 🚀 Quick Start
+## ✨ Key Features
 
-### For Testers (Windows - Easy Method)
+### 💻 1. Glassmorphic Web Client
+* **Stunning Glassmorphism UI**: Beautiful translucent surfaces, vibrant neon gradients, smooth micro-animations, and responsive layouts designed for mobile, tablet, and desktop viewports.
+* **Smart Music Engine**: Seamless search & discovery powered by Deezer API with high-performance query caching (24-hour TTL using an optimized `localStorage` cache slice).
+* **Advanced Waveform Visualizer**: A gorgeous real-time audio frequency visualizer built on the HTML5 Web Audio API to map audio streams into responsive visual frequencies.
+* **Complete Playback Suite**: Full media player queue management (reorder, add/remove tracks), volume controls, seekable timeline with live trackers, repeat modes (none, track, queue), and shuffle.
+* **Persistent Playlist Manager**: Unlimited custom playlist creation, track management, and playlist metadata editing persisting directly within the browser's sandbox.
+* **Offline Resilience**: Built-in network listeners that trigger a responsive offline status indicator when connection drops.
+* **Keyboard Hotkeys**: Keyboard accessibility mappings (Space for Play/Pause, Arrow keys for volume and seeking, `M` for Mute) to elevate user experience.
 
-**3 Simple Steps:**
+### 📱 2. Expo Cross-Platform Mobile Client (Android & iOS)
+* **Custom Theme Design System**: A unified UI tokens library built around a strict deep-space theme (`#0A0E27` primary, `#141B34` card panels, `#00D9FF` cyber-cyan primary accent, and `#9D4EDD` purple digital accent).
+* **Navigation Hierarchy**: Fluid screens transitions using Expo's Native Navigation stack.
+* **Redux Toolkit Integration**: Core global state orchestration managed through highly modular slices (Auth/User, Player queue, Library, and Settings).
+* **Modern Home Hub**: Premium layout featuring a "Quick Play" dashboard grid, horizontal carousels for "Recently Played" tracks with glowing covers, and personalized "Made for You" list modules.
+* **Optimized Components**: Reusable high-performance cards, sliders, and interactive buttons designed for consistent 60fps renders.
 
-1. **Install Node.js**
-   - Download from [nodejs.org](https://nodejs.org/)
-   - Choose LTS version
-   - Install with default settings
+### 🚀 3. Audio Extraction Backend Server
+* **Server-Side Audio Resolver**: Custom TypeScript/Express API that resolves raw YouTube media streams.
+* **Discord Bot-Style Streaming**: By running extraction server-side via `@distube/ytdl-core`, it mimics the audio resolution of legendary Discord music bots, resolving streams in real time while completely bypassing browser CORS constraints and Google client-side player blocks.
+* **Quality & Bitrate Filtering**: Intelligent stream parsers that scan YouTube audio codecs to filter and serve only the highest audio-bitrate stream container (e.g. high-quality Opus or AAC streams).
+* **Health Monitoring & Speed**: Lightweight routing utilizing Express GZIP compression, Helmet security headers, rate limiting middleware, and native Express routing.
 
-2. **Run Setup** (First time only)
-   - Double-click **`setup.bat`**
-   - Wait 2-5 minutes for dependencies
+---
 
-3. **Start Application**
-   - Double-click **`start.bat`**
-   - Browser opens automatically at `http://localhost:5173`
+## 🏗️ System Architecture
 
-**That's it!** 🎉
+JetStream implements a highly efficient hybrid data flow. Review how data, metadata, and raw audio streams circulate between the web/mobile clients, the Deezer indexers, your custom extraction server, and YouTube:
 
-💡 **Need help?** See [SETUP_GUIDE.md](SETUP_GUIDE.md) for detailed instructions and troubleshooting.
+```mermaid
+graph TD
+    classDef client fill:#00D9FF,stroke:#0A0E27,stroke-width:2px,color:#0A0E27;
+    classDef server fill:#9D4EDD,stroke:#0A0E27,stroke-width:2px,color:#FFFFFF;
+    classDef external fill:#141B34,stroke:#00D9FF,stroke-width:1px,color:#A0A9C0;
 
-### For Developers (Manual Setup)
+    Client["📱 Client Applications <br> (React PWA / Expo Android App)"]:::client
+    Deezer["🎵 Deezer API <br> (Metadata, Search, Covers)"]:::external
+    Backend["🚀 JetStream Audio Server <br> (TypeScript / Express)"]:::server
+    YouTube["📹 YouTube Streams <br> (Audio Source)"]:::external
 
-```bash
-# Clone repository
-git clone https://github.com/ShahriarKhan016/Project-JetStream-Final.git
-cd "Project JetStream"
-
-# Install dependencies
-cd web
-npm install
-
-# Start development server
-npm run dev
-
-# Open http://localhost:5173 in browser
+    Client -->|1. Search & Browse| Deezer
+    Deezer -->|2. Return Metadata| Client
+    Client -->|3. Query Stream for videoId| Backend
+    Backend -->|4. Resolve & Extract Stream| YouTube
+    YouTube -->|5. Return Raw Audio Stream| Backend
+    Backend -->|6. Stream High-Quality Audio| Client
 ```
+
+---
+
+## 🎨 Visual Showcase
+
+To showcase the premium aesthetic of the JetStream applications, generate high-fidelity UI visual mockups using these customized image generation prompts and save them into the `/assets` directory:
+
+### 🖥️ Web Glassmorph Dashboard
+*Placeholder mockup for the desktop/web-client experience.*
+
+![JetStream Web Dashboard](assets/jetstream_web_dashboard.png)
+
+> 💡 **Image Generation Prompt:**  
+> *`A premium, ultra-modern glassmorphism Web UI Dashboard for a music player named 'JetStream'. Deep space dark background with vibrant cyber cyan (#00D9FF) and digital purple (#9D4EDD) neon gradients. Sleek left navigation sidebar, main content panel showing trending futuristic album art, and an integrated bottom audio player featuring play/pause controls, a seek bar, volume control, and a glowing real-time audio waveform frequency visualizer. High contrast, minimalist aesthetic, professional design.`*
+
+### 📱 Android Mobile Interface
+*Placeholder mockup for the mobile-client interface.*
+
+![JetStream Mobile Player](assets/jetstream_mobile_player.png)
+
+> 💡 **Image Generation Prompt:**  
+> *`An ultra-modern, professional dark mobile music player interface for the JetStream app. Deep space black background (#0A0E27) with cyber cyan (#00D9FF) and digital purple (#9D4EDD) glowing accents. Showing a glassmorphic floating album art card, minimalistic seek controls, a glowing waveform player timeline, and a stylized 'Recently Played' carousel. Minimalist, premium UI/UX design, iOS and Android responsive format.`*
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- **Framework**: React 18.2
-- **Language**: TypeScript 5.3
-- **Build Tool**: Vite 5.4
-- **State Management**: Redux Toolkit 2.5
-- **Routing**: React Router v6
-- **Styling**: CSS Modules
+### 💻 Client Stack (Web & Mobile)
+| Category | Web Client | Mobile Client (Android/iOS) |
+| :--- | :--- | :--- |
+| **Framework** | React 18.2 | Expo (React Native) |
+| **Language** | TypeScript 5.3 | TypeScript 5.3 |
+| **Build System** | Vite 5.4 | Metro Bundler / EAS Build |
+| **State Manager** | Redux Toolkit 2.5 | Redux Toolkit 2.5 |
+| **Navigation** | React Router v6 | React Native Navigation |
+| **Styling Core** | Vanilla CSS Modules | React Native StyleSheet / Theme Tokens |
+| **Audio Pipeline** | HTML5 Audio + Web Audio API | Expo AV Engine |
 
-### APIs & Services
-- **Music API**: Deezer Public API
-- **Audio Engine**: HTML5 Audio + Web Audio API
-- **Caching**: localStorage with TTL
-
-### Tools & DevOps
-- **Package Manager**: npm
-- **Version Control**: Git
-- **Code Quality**: TypeScript, ESLint
+### 🚀 Backend Service Stack
+* **Language/Runtime**: TypeScript 5.2 + Node.js (v18+)
+* **Core API Framework**: Express.js
+* **Audio Parsing/Extraction**: `@distube/ytdl-core`
+* **API Security**: Helmet, CORS Middleware, Rate Limiter (`express-rate-limit`)
+* **Optimization**: GZIP compression (`compression` middleware)
+* **DevOps / Environment**: ts-node-dev, Dotenv
 
 ---
 
-## 📁 Project Structure
+## ⚙️ Installation & Setup
+
+Ensure you have **Node.js (v18 or higher)** and **npm** installed on your system before setting up the workspaces.
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/turjo410/jetstream-music-player.git
+cd jetstream-music-player
+```
+
+### 2. Audio Backend Server Setup
+Navigate to the `backend` folder, set up environment variables, install dependencies, and launch:
+```bash
+cd backend
+
+# Install dependencies
+npm install
+
+# Configure environment
+cp .env.example .env
+
+# Launch development server
+npm run dev
+```
+The server starts at `http://localhost:5000`. Test the health check endpoint: `http://localhost:5000/health`.
+
+### 3. Glassmorphic Web Client Setup
+Navigate to the `web` workspace, set up your credentials, install libraries, and start Vite:
+```bash
+cd ../web
+
+# Install dependencies
+npm install
+
+# Configure environment
+cp .env.example .env
+
+# Start Vite dev server
+npm run dev
+```
+Open your browser at `http://localhost:5173`. You can register a YouTube Data API Key in the `.env` to enable full-length search resolution, or let the app automatically fall back to the public Invidious parser.
+
+### 4. Expo Mobile App Setup
+Go to the `mobile` workspace, install dependencies, and launch the Expo development CLI:
+```bash
+cd ../mobile
+
+# Install dependencies
+npm install
+
+# Start Metro Bundler
+npx expo start
+```
+* Press `a` to load the application inside an **Android Emulator** (requires Android Studio).
+* Press `i` to load it in the **iOS Simulator** (macOS only, requires Xcode).
+* Scan the QR Code displayed on screen with the **Expo Go app** on your physical phone to test live!
+
+---
+
+## 📂 Project Structure
 
 ```
-JetStream/
-├── web/                          # Web application
+jetstream-music-player/
+├── backend/                       # Node.js TypeScript server
 │   ├── src/
-│   │   ├── components/          # React components
-│   │   │   ├── GlassPlayer.tsx
-│   │   │   ├── AudioVisualizer.tsx
-│   │   │   ├── LyricsPanel.tsx
-│   │   │   └── ...
-│   │   ├── pages/               # Page components
-│   │   │   ├── Home.tsx
-│   │   │   ├── Search.tsx
-│   │   │   ├── Library.tsx
-│   │   │   └── Settings.tsx
-│   │   ├── services/            # API services
-│   │   │   ├── deezer.service.ts
-│   │   │   ├── lyrics.service.ts
-│   │   │   └── apiCache.service.ts
-│   │   ├── store/               # Redux store
-│   │   ├── router/              # Routing config
-│   │   └── main.tsx             # Entry point
-│   ├── public/
-│   │   ├── manifest.json        # PWA manifest
-│   │   └── sw.js                # Service worker
+│   │   ├── config/                # DB and env configurations
+│   │   ├── middlewares/           # Helmet, rate-limit, and handlers
+│   │   ├── routes/                # auth, track, playlist, user, recommendations, & audio routes
+│   │   └── index.ts               # Core server entry point
+│   ├── package.json
+│   └── tsconfig.json
+├── web/                           # Glassmorphic React Vite application
+│   ├── src/
+│   │   ├── components/            # AudioVisualizer, GlassPlayer, LyricsPanel, Queue list
+│   │   ├── contexts/              # Audio playback context
+│   │   ├── hooks/                 # Custom React state hooks
+│   │   ├── pages/                 # Home, Search, Library, Settings dashboards
+│   │   ├── services/              # Deezer, Musixmatch, Soundcloud, YouTube, Storage services
+│   │   ├── store/                 # Redux store configurations
+│   │   └── main.tsx               # Client entry point
+│   ├── public/                    # PWA assets and Service Workers
+│   ├── index.html
 │   └── package.json
-├── shared/                       # Shared types & theme
-├── docs/                         # Documentation
-├── setup.bat                     # Windows setup script
-├── start.bat                     # Windows start script
-├── README.md                     # This file
-├── SETUP_GUIDE.md                # Installation guide
-├── CONTRIBUTING.md               # Contribution guidelines
-├── CHANGELOG.md                  # Version history
-└── LICENSE                       # MIT License
+├── mobile/                        # Cross-platform Expo React Native app
+│   ├── src/
+│   │   ├── components/            # Reusable UI component blocks
+│   │   ├── screens/               # HomeScreen, SearchScreen, PlayerScreen, LibraryScreen
+│   │   ├── navigation/            # Stack Navigator maps
+│   │   └── store/                 # Redux state slices (player, library, user)
+│   ├── App.tsx                    # Mobile entry point
+│   └── app.json                   # Expo configs
+├── shared/                        # Shared type contracts and configurations
+├── assets/                        # High-fidelity showcase screenshots (mockups)
+├── LICENSE                        # Open source MIT license
+└── README.md                      # Professional profile showcase
 ```
-
----
-
-## ✅ What's Implemented
-
-### ✨ Fully Working (Version 1.0)
-
-- ✅ Music search and discovery
-- ✅ Audio playback (30s previews)
-- ✅ Playlist creation and management
-- ✅ Audio frequency visualizer
-- ✅ Lyrics panel (demo mode)
-- ✅ Responsive UI (all screen sizes)
-- ✅ API response caching
-- ✅ PWA capabilities
-- ✅ Settings and preferences
-- ✅ Offline indicator
-- ✅ Keyboard shortcuts
-- ✅ Volume control
-- ✅ Progress tracking
-- ✅ Repeat and shuffle modes
-
-### ⚠️ Known Limitations (V1)
-
-1. **Audio Playback**
-   - Limited to 30-second previews (Deezer API restriction)
-   - Full-length songs require backend (coming in V2)
-
-2. **Lyrics**
-   - Shows demo text for all songs
-   - CORS restrictions prevent direct API calls
-   - Backend proxy needed for real lyrics (V2)
-
-3. **Data Storage**
-   - Playlists stored in browser localStorage only
-   - No cloud synchronization
-   - Clearing browser data loses playlists
-
-4. **Authentication**
-   - No user accounts in V1
-   - No cross-device sync
-   - Coming in V2 with backend
-
-5. **Service Worker**
-   - Disabled in V1 to simplify testing
-   - Will be enabled in production builds
-
----
-
-## 🗺️ Version Roadmap
-
-### Version 1.0 - Current Release ✅
-*Released: November 2025*
-
-**Focus**: Web application with core features
-- Complete music player interface
-- Playlist management
-- Audio visualization
-- PWA setup
-- Caching system
-- Responsive design
-
-### Version 2.0 - Planned (Q1-Q2 2026) 🚀
-
-**Mobile Applications**
-- React Native iOS app
-- React Native Android app
-- Native audio playback
-- Push notifications
-- Offline song downloads
-
-**Backend & Authentication**
-- Node.js/Express API server
-- PostgreSQL database
-- JWT-based authentication
-- User profiles and accounts
-- Cloud-synced playlists
-- Social features (follow, share)
-
-**Enhanced Features**
-- Real lyrics with API proxy
-- Lyrics highlighting/karaoke mode
-- Full-length song playback
-- AI-powered recommendations
-- Crossfade between songs
-- Equalizer controls
-- Sleep timer
-- Podcast support
-
-### Version 3.0 - Future (2026+) 🌟
-
-- Desktop applications (Electron)
-- AI music discovery
-- Social music sharing
-- Collaborative playlists
-- Live radio stations
-- Concert information
-- Artist pages with bios
-
----
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-
-**Basic Functionality**
-- [ ] Home page loads without errors
-- [ ] Search returns relevant results
-- [ ] Songs play audio correctly
-- [ ] Play/pause button works
-- [ ] Skip forward/backward works
-- [ ] Volume control adjusts audio
-- [ ] Progress bar seeks correctly
-- [ ] Repeat modes cycle properly
-- [ ] Shuffle randomizes playback
-
-**Playlists**
-- [ ] Can create new playlist
-- [ ] Can add songs to playlist
-- [ ] Can remove songs from playlist
-- [ ] Can delete entire playlist
-- [ ] Can rename playlist
-- [ ] Playlists persist after browser refresh
-
-**User Interface**
-- [ ] Responsive on mobile (400px width)
-- [ ] Responsive on tablet (768px width)
-- [ ] Responsive on desktop (1920px width)
-- [ ] All buttons have hover effects
-- [ ] No broken images or icons
-- [ ] Smooth animations throughout
-- [ ] No layout shifts
-
-**Performance**
-- [ ] Initial page load < 3 seconds
-- [ ] Search results appear < 1 second
-- [ ] Audio starts playing < 2 seconds
-- [ ] No lag when scrolling
-- [ ] No memory leaks after 30min use
-
-### Browser Compatibility
-
-Tested and working on:
-- ✅ Chrome 120+ (Recommended)
-- ✅ Firefox 121+
-- ✅ Edge 120+
-- ✅ Safari 17+
-
-### Reporting Bugs
-
-Found a bug? Please report it!
-
-**Include:**
-1. What you were doing
-2. What happened (with screenshots)
-3. What you expected
-4. Browser and OS version
-5. Console errors (F12 → Console)
-
-**Report via:**
-- GitHub Issues (preferred)
-- Email to development team
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Quick Contribution Guide
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/your-feature`
-3. Make your changes
-4. Test thoroughly
-5. Commit: `git commit -m "Add: your feature"`
-6. Push: `git push origin feature/your-feature`
-7. Create Pull Request
-
-### Development Workflow
-
-```bash
-# Setup development environment
-cd web
-npm install
-npm run dev
-
-# Make changes
-# Test locally
-# Commit and push
-```
-
----
-
-## 👥 Team
-
-**Development Team**
-- [Your Name] - Lead Developer
-- [Teammate 1] - Frontend Developer
-- [Teammate 2] - UI/UX Designer
-- [Teammate 3] - QA Tester
-
-**Course Information**
-- **Course**: CSE412 - Software Engineering
-- **Semester**: 10th Semester
-- **Institution**: EWU University
-- **Year**: 2025
+We welcome developers and UI/UX designers to help make JetStream even more powerful! To contribute:
+1. **Fork** the project repository.
+2. **Create a Feature Branch**: `git checkout -b feature/amazing-feature`.
+3. **Commit Your Changes**: `git commit -m "feat: integrate real-time lyrics synchronization"`.
+4. **Push to the Branch**: `git push origin feature/amazing-feature`.
+5. **Open a Pull Request** explaining your enhancements.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-**TL;DR**: You can use, modify, and distribute this project freely. Just include the original license.
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for complete details. You are free to copy, modify, and distribute this codebase as long as the original license header is retained.
 
 ---
 
-## 💬 Support
+## 👤 Author
 
-Need help? We're here!
+Developed and engineered with passion by **[turjo410](https://github.com/turjo410)**.
 
-- 📖 **Documentation**: Check [SETUP_GUIDE.md](SETUP_GUIDE.md)
-- 🐛 **Bug Reports**: Create a GitHub Issue
-- 💡 **Feature Requests**: Create a GitHub Issue with `enhancement` label
-- 📧 **Email**: Contact the development team
-- 💬 **Discussion**: GitHub Discussions tab
-
----
-
-## 🙏 Acknowledgments
-
-- **Deezer API** - Music catalog and streaming
-- **React Team** - Amazing framework
-- **Vite Team** - Lightning-fast build tool
-- **Open Source Community** - Various libraries used
-- **Our Users** - Thank you for testing and feedback!
-
----
-
-## 📚 Additional Resources
-
-- [Setup Guide](SETUP_GUIDE.md) - Detailed installation instructions
-- [Contributing Guide](CONTRIBUTING.md) - How to contribute
-- [Changelog](CHANGELOG.md) - Version history
-- [Deployment Guide](DEPLOYMENT.md) - Pushing to GitHub
-- [API Documentation](docs/API.md) - API reference
+* Connect on [GitHub](https://github.com/turjo410) to collaborate on technical engineering projects or inspect other portfolios. Let's build something awesome together!
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by the JetStream Team**
+**Made with ❤️ and TypeScript in 2026**
 
-🎵 **Enjoy JetStream Music Player!** 🎵
-
-[⬆️ Back to Top](#-jetstream-music-player---version-10)
+[⬆️ Back to Top](#-jetstream-music-player)
 
 </div>
